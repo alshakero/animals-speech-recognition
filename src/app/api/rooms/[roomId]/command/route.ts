@@ -37,6 +37,14 @@ export async function POST(request: Request, context: { params: Promise<{ roomId
     );
   }
 
+  if (room.latest?.animal === animal.name && room.latest.video) {
+    return Response.json({
+      ok: true,
+      ignored: true,
+      command: room.latest,
+    });
+  }
+
   const result = getCatalogAnimalVideo(animal.name);
   const command: AnimalCommand = {
     id: crypto.randomUUID(),

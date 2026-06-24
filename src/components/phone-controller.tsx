@@ -91,6 +91,13 @@ export function PhoneController() {
           return;
         }
 
+        const payload = (await response.json()) as { ignored?: boolean };
+
+        if (payload.ignored) {
+          setStatus(`${titleCaseAnimal(animal)} is already on the TV.`);
+          return;
+        }
+
         if (navigator.vibrate) {
           navigator.vibrate(45);
         }
