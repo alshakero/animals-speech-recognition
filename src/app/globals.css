@@ -99,9 +99,13 @@ button:disabled {
   padding: clamp(24px, 4vw, 64px);
 }
 
+.tv-shell.is-paired {
+  grid-template-columns: minmax(0, 1fr);
+}
+
 .tv-main {
   align-self: end;
-  max-width: min(980px, 70vw);
+  max-width: min(720px, 64vw);
 }
 
 .eyebrow {
@@ -109,30 +113,30 @@ button:disabled {
   align-items: center;
   gap: 0.55rem;
   min-height: 2.15rem;
-  padding: 0.35rem 0.75rem;
+  padding: 0.28rem 0.62rem;
   border: 1px solid var(--line);
   border-radius: 999px;
   background: rgba(15, 17, 17, 0.68);
   color: var(--sun);
-  font-size: clamp(0.85rem, 1.2vw, 1rem);
+  font-size: clamp(0.72rem, 0.85vw, 0.88rem);
   font-weight: 800;
   letter-spacing: 0;
   text-transform: uppercase;
 }
 
 .animal-title {
-  margin: 1.2rem 0 0;
-  font-size: clamp(4.2rem, 12vw, 11rem);
-  line-height: 0.88;
+  margin: 0.85rem 0 0;
+  font-size: clamp(2.6rem, 6.8vw, 6.4rem);
+  line-height: 0.94;
   letter-spacing: 0;
   text-wrap: balance;
 }
 
 .animal-status {
-  max-width: 760px;
-  margin: 1rem 0 0;
+  max-width: 560px;
+  margin: 0.6rem 0 0;
   color: var(--muted);
-  font-size: clamp(1.2rem, 2.2vw, 2rem);
+  font-size: clamp(0.95rem, 1.25vw, 1.28rem);
   line-height: 1.28;
 }
 
@@ -140,9 +144,9 @@ button:disabled {
   display: inline-flex;
   gap: 0.35rem;
   max-width: min(760px, 100%);
-  margin-top: 1.2rem;
+  margin-top: 0.7rem;
   color: rgba(248, 250, 248, 0.78);
-  font-size: clamp(0.85rem, 1.15vw, 1rem);
+  font-size: clamp(0.72rem, 0.82vw, 0.86rem);
 }
 
 .credit a {
@@ -199,19 +203,6 @@ button:disabled {
   min-height: 228px;
   border-radius: 8px;
   background: #f8faf8;
-}
-
-.connected-wrap {
-  display: grid;
-  min-height: 228px;
-  place-items: center;
-  gap: 0.55rem;
-  border: 1px solid rgba(114, 214, 107, 0.36);
-  border-radius: 8px;
-  background: rgba(114, 214, 107, 0.12);
-  color: var(--leaf);
-  font-size: 1.25rem;
-  font-weight: 950;
 }
 
 .join-url {
@@ -478,6 +469,6 @@ button:disabled {
   }
 
   .animal-title {
-    font-size: clamp(3.5rem, 18vw, 8rem);
+    font-size: clamp(2.4rem, 12vw, 5.5rem);
   }
 }

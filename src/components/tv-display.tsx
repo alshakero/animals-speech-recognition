@@ -109,7 +109,7 @@ export function TvDisplay() {
         <div className="stage-shade" />
       </div>
 
-      <section className="tv-shell">
+      <section className={`tv-shell ${isPhoneConnected ? "is-paired" : ""}`}>
         <div className="tv-main">
           <div className="eyebrow">
             <Tv size={22} aria-hidden="true" />
@@ -127,38 +127,33 @@ export function TvDisplay() {
           ) : null}
         </div>
 
-        <aside className="join-panel" aria-label="Phone pairing">
-          <div className="join-top">
-            <span className="join-label">
-              <Smartphone size={18} aria-hidden="true" />
-              Phone
-            </span>
-            <span className={`connection ${connection === "offline" ? "is-offline" : ""}`}>
-              <Signal size={16} aria-hidden="true" />
-              {connection}
-            </span>
-          </div>
-          <div className="room-code" aria-label={`Room code ${roomId}`}>
-            {roomId || "-----"}
-          </div>
-          {joinUrl && !isPhoneConnected ? (
-            <div className="qr-wrap">
-              <QRCodeSVG value={joinUrl} size={208} marginSize={2} fgColor="#111312" bgColor="#f8faf8" />
+        {!isPhoneConnected ? (
+          <aside className="join-panel" aria-label="Phone pairing">
+            <div className="join-top">
+              <span className="join-label">
+                <Smartphone size={18} aria-hidden="true" />
+                Phone
+              </span>
+              <span className={`connection ${connection === "offline" ? "is-offline" : ""}`}>
+                <Signal size={16} aria-hidden="true" />
+                {connection}
+              </span>
             </div>
-          ) : null}
-          {isPhoneConnected ? (
-            <div className="connected-wrap">
-              <Smartphone size={44} aria-hidden="true" />
-              <span>Connected</span>
+            <div className="room-code" aria-label={`Room code ${roomId}`}>
+              {roomId || "-----"}
             </div>
-          ) : (
+            {joinUrl ? (
+              <div className="qr-wrap">
+                <QRCodeSVG value={joinUrl} size={208} marginSize={2} fgColor="#111312" bgColor="#f8faf8" />
+              </div>
+            ) : null}
             <p className="join-url">{joinUrl}</p>
-          )}
-          <button className="primary-button" type="button" onClick={createRoom}>
-            <RefreshCw size={19} aria-hidden="true" />
-            New room
-          </button>
-        </aside>
+            <button className="primary-button" type="button" onClick={createRoom}>
+              <RefreshCw size={19} aria-hidden="true" />
+              New room
+            </button>
+          </aside>
+        ) : null}
       </section>
     </main>
   );
