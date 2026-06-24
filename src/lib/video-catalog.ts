@@ -44,7 +44,7 @@ export function getCatalogAnimalVideo(animalName: string): {
   if (!videos.length) {
     return {
       video: null,
-      error: `No catalog video for ${titleCaseAnimal(animal.name)}. Run npm run catalog:build after adding PEXELS_API_KEY.`,
+      error: `No catalog video for ${titleCaseAnimal(animal.name)}. Add one to src/data/video-catalog.json.`,
     };
   }
 

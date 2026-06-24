@@ -3,9 +3,6 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "catalog:build": "node scripts/build-video-catalog.mjs",
-    "catalog:build:optional": "node scripts/build-video-catalog.mjs --if-key",
-    "prebuild": "npm run catalog:build:optional",
     "dev": "next dev",
     "dev:lan": "next dev -H 0.0.0.0",
     "dev:https": "next dev --experimental-https --experimental-https-key certificates/localhost-key.pem --experimental-https-cert certificates/localhost.pem -H 0.0.0.0",
